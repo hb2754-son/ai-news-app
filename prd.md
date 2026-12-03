@@ -76,10 +76,34 @@
 | 번역·요약·분류 | Claude API (빠르고 저렴한 `claude-haiku-5-5` 제안) |
 | 노션 저장 | Notion MCP 서버 (Notion 호스팅 원격 MCP, 서버가 MCP 클라이언트로 직접 호출) |
 
-## 8. 데이터 모델 (개념)
-- **categories**: 이름(고유), 정렬 순서, "기타" 여부
-- **articles**: 출처, 원문 URL(고유), 원제목, 한국어 제목, 한국어 요약, 카테고리, 발행일, 수집일, 노션 페이지 ID(저장 전에는 비어 있음)
-- **notion_auth**: 노션 액세스/리프레시 토큰, 만료 시각, 노션 데이터베이스 ID
+## 8. 데이터 모델
+### categories (AI 기사 카테고리)
+| 컬럼 | 타입 | NULL | 기본값 | 제약 | 설명 |
+|---|---|---|---|---|---|
+| `id` | serial | 불가 | 자동 증가 | PK | 카테고리 번호 |
+| `name` | text | 불가 | | UNIQUE | 카테고리 이름 |
+| `sort_order` | integer | 불가 | `0` | | 표시 순서 |
+| `is_other` | boolean | 불가 | `false` | `true`는 한 행만 | "기타" 여부 |
+
+### articles (AI 기사 내용)
+| 컬럼 | 타입 | NULL | 기본값 | 제약 | 설명 |
+|---|---|---|---|---|---|
+| `id` | serial | 불가 | 자동 증가 | PK | 기사 번호 |
+| `source` | text | 불가 | | | 출처 (TechCrunch, The Verge) |
+| `url` | text | 불가 | | UNIQUE | 원문 링크 (중복 수집 방지) |
+| `original_title` | text | 불가 | | | 영문 원제목 |
+| `title_ko` | text | 불가 | | | 한국어 제목 |
+| `summary_ko` | text | 불가 | | | 한국어 요약 |
+| `category_id` | integer | 불가 | | FK → `categories.id`, 인덱스 | 소속 카테고리 |
+| `published_at` | timestamptz | 가능 | | | 발행일 |
+| `collected_at` | timestamptz | 불가 | `now()` | 인덱스 | 수집일 |
+| `notion_page_id` | text | 가능 | | | Notion 저장 성공 시에만 기록 |
+
+- 관계: `categories` 1 : N `articles`
+- 기사가 남아 있는 카테고리는 DB에서 삭제할 수 없다. 앱이 기사를 "기타"로 옮긴 뒤 삭제한다.
+
+### notion_auth (개념)
+- 노션 액세스/리프레시 토큰, 만료 시각, 노션 데이터베이스 ID
 
 ## 9. 화면
 1. **로그인**

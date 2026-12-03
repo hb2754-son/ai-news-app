@@ -17,7 +17,7 @@ npm run db:generate  # drizzle-kit: 스키마 → 마이그레이션 생성
 npm run db:push      # 스키마를 Neon DB에 직접 반영
 ```
 
-테스트 러너는 아직 설정되어 있지 않다. 환경변수는 `.env.example`을 복사해 `.env.local`에 채운다(`drizzle.config.ts`는 `dotenv/config`로 `.env`를 읽으므로 `db:*` 명령에는 `.env`도 필요할 수 있다).
+테스트 러너는 아직 설정되어 있지 않다. 환경변수는 `.env.example`을 복사해 `.env.local`에 채운다(`drizzle.config.ts`도 `.env.local`을 읽는다).
 
 ## Next.js 주의
 
