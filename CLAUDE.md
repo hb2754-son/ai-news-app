@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 개인용 AI 뉴스 수집기. TechCrunch/The Verge AI 섹션 RSS를 수집 → Claude(`claude-haiku-5-5`)가 한 번의 호출로 한국어 제목·요약·카테고리를 생성 → 카드로 표시 → "Notion 저장" 버튼으로 Notion DB에 행 추가. 요구사항의 단일 출처는 `prd.md`이며, 기능을 구현하기 전에 해당 절(§6)을 먼저 읽는다.
 
+화면 구성·동작·스타일은 `ui.md`를 따른다. UI를 만들거나 고치기 전에 읽는다. `ui.md`와 `prd.md`가 어긋나면 `prd.md`를 우선하고 사용자에게 알린다.
+
 ## 명령어
 
 ```

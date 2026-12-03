@@ -28,9 +28,11 @@ async function Gate({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <header className="flex items-center justify-between border-b border-foreground/10 px-6 py-4">
-        <span className="font-semibold">AI 뉴스 수집기</span>
-        <LogoutButton />
+      <header className="border-b border-slate-200 bg-white py-4">
+        <div className="mx-auto flex w-full max-w-[1120px] items-center justify-between px-6">
+          <span className="font-bold text-blue-600">AI 뉴스 수집기</span>
+          <LogoutButton />
+        </div>
       </header>
       {children}
     </>

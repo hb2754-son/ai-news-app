@@ -1,11 +1,30 @@
 import { AuthGate } from "@/components/auth-gate";
+import { NewsBoard } from "@/components/news-board";
+import { getDashboardData } from "@/lib/dashboard";
 
 export default function Home() {
   return (
     <AuthGate>
-      <main className="flex-1 p-6">
-        <p>아직 수집한 뉴스가 없습니다.</p>
-      </main>
+      <Dashboard />
     </AuthGate>
+  );
+}
+
+async function Dashboard() {
+  const { categories, articles, lastCollectedLabel } = await getDashboardData();
+
+  return (
+    <main className="mx-auto flex w-full max-w-[1120px] flex-col gap-6 px-6 py-8">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold">대시보드</h1>
+          <p className="text-slate-600">수집한 AI 뉴스를 카테고리별로 확인하세요.</p>
+        </div>
+        {lastCollectedLabel && (
+          <p className="text-[13px] text-slate-500">마지막 수집: {lastCollectedLabel}</p>
+        )}
+      </div>
+      <NewsBoard categories={categories} articles={articles} />
+    </main>
   );
 }
