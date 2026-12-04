@@ -43,3 +43,12 @@ test("제목·링크·발행일이 없거나 날짜가 잘못된 항목은 제�
 test("RSS가 아닌 본문은 오류", async () => {
   await assert.rejects(parseFeed("<html><body>blocked</body></html>", "TechCrunch", NOW));
 });
+
+test("RSS 요약은 2000자까지만 남긴다", async () => {
+  const [out] = await parseFeed(
+    rss(item("long", "https://a.com/1", "Thu, 03 Dec 2026 11:00:00 GMT", "a".repeat(2500))),
+    "The Verge",
+    NOW,
+  );
+  assert.equal(out.originalSummary?.length, 2000);
+});

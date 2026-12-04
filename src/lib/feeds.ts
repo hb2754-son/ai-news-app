@@ -17,7 +17,7 @@ export type FeedArticle = {
 
 const WINDOW_MS = 24 * 60 * 60 * 1000;
 const TIMEOUT_MS = 10_000;
-const SUMMARY_MAX = 500;
+const SUMMARY_MAX = 2000;
 
 /** 발행일이 최근 24시간인 항목만 돌려준다. 제목·링크·발행일이 없는 항목은 제외한다. */
 export async function parseFeed(

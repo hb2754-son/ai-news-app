@@ -3,6 +3,9 @@ import { CollectButton } from "@/components/collect-button";
 import { NewsBoard } from "@/components/news-board";
 import { getDashboardData } from "@/lib/dashboard";
 
+// "뉴스 가져오기" 서버 액션의 실행 시간 제한(초)
+export const maxDuration = 60;
+
 export default function Home() {
   return (
     <AuthGate>

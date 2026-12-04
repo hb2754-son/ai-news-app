@@ -1,13 +1,18 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { collectNewsAction } from "@/app/actions";
-import type { CollectResult } from "@/lib/collect";
+import { collectNewsAction, type CollectActionResult } from "@/app/actions";
 
-function describe({ added, skipped, failed, failedSources }: CollectResult) {
+function describe(result: CollectActionResult) {
+  const { added, skipped, failed, failedSources } = result;
   let message = `${added}건 추가, ${skipped}건 건너뜀`;
   if (failed > 0) message += `, ${failed}건 실패`;
   if (failedSources.length > 0) message += ` · 실패 소스: ${failedSources.join(", ")}`;
+  if ("enrichError" in result) return `${message} · 번역하지 못했습니다`;
+
+  message += ` · 번역 ${result.enriched}건`;
+  if (result.enrichFailed > 0) message += `, 번역 실패 ${result.enrichFailed}건`;
+  if (result.remaining > 0) message += `, 남은 ${result.remaining}건`;
   return message;
 }
 
