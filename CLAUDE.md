@@ -21,6 +21,22 @@ npm run db:push      # 스키마를 Neon DB에 직접 반영
 
 테스트 러너는 아직 설정되어 있지 않다. 환경변수는 `.env.example`을 복사해 `.env.local`에 채운다(`drizzle.config.ts`도 `.env.local`을 읽는다).
 
+## 기능 개발 워크플로
+
+새 기능은 `/news-workflow [브랜치 이름]` 명령으로 개발한다. 명령 정의는 저장소 밖의 사용자 홈 `~/.claude/commands/news-workflow.md`에 있다.
+
+1. main 브랜치인지 확인한다. 아니면 경고하고 main으로 이동할지 묻는다.
+2. 새 브랜치를 만든다. 이름이 없으면 개발할 기능을 물어보고 영어 소문자-하이픈 형식의 이름을 제안한다.
+3. 개발 시작을 안내하고 기술 스택과 컨벤션을 알려준다.
+4. 사용자가 "완료" 또는 "done"이라고 하면 변경 파일 목록과 커밋 메시지를 제안하고, 확인 후 커밋해 main에 병합한다.
+5. 작업 내용을 요약한다.
+
+## superpowers:writing-plans 사용 안 함
+
+이 프로젝트에서는 `superpowers:writing-plans` 스킬만 사용하지 않는다. 다른 Superpowers 스킬은 그대로 사용한다.
+
+- 다른 스킬(예: `superpowers:brainstorming`)이 다음 단계로 `writing-plans`를 요구해도 건너뛰고, 설계를 승인받은 뒤 바로 구현한다.
+
 ## Next.js 주의
 
 `AGENTS.md`에 따르면 이 Next.js 버전은 학습 데이터와 API·규칙이 다를 수 있다. 코드를 쓰기 전에 `node_modules/next/dist/docs/`의 해당 가이드를 읽는다 (예: 미들웨어/프록시, 라우트 핸들러 규칙).

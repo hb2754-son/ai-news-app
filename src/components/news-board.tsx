@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { SaveButton } from "@/components/save-button";
 import type { DashboardData } from "@/lib/dashboard";
+import { filterByKeyword } from "@/lib/search";
 
 const PAGE_SIZE = 9;
 const MAX_PAGE_BUTTONS = 5;
@@ -12,9 +13,12 @@ type Props = Pick<DashboardData, "categories" | "articles">;
 export function NewsBoard({ categories, articles }: Props) {
   const [categoryId, setCategoryId] = useState<number | null>(null); // null = 전체
   const [page, setPage] = useState(1);
+  const [input, setInput] = useState("");
+  const [query, setQuery] = useState(""); // 검색 버튼이나 Enter로 확정한 검색어
 
-  const filtered =
+  const inCategory =
     categoryId === null ? articles : articles.filter((a) => a.categoryId === categoryId);
+  const filtered = filterByKeyword(inCategory, query);
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const visible = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
@@ -26,32 +30,62 @@ export function NewsBoard({ categories, articles }: Props) {
 
   return (
     <>
-      <div className="flex flex-wrap gap-2">
-        {[{ id: null, name: "전체" }, ...categories].map((c) => {
-          const selected = c.id === categoryId;
-          return (
-            <button
-              key={c.id ?? "all"}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => selectCategory(c.id)}
-              className={`h-11 cursor-pointer rounded-full border px-5 text-[15px] font-medium ${
-                selected
-                  ? "border-blue-600 bg-blue-600 text-white"
-                  : "border-slate-300 bg-white text-slate-700"
-              }`}
-            >
-              {c.name}
-            </button>
-          );
-        })}
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          {[{ id: null, name: "전체" }, ...categories].map((c) => {
+            const selected = c.id === categoryId;
+            return (
+              <button
+                key={c.id ?? "all"}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => selectCategory(c.id)}
+                className={`h-11 cursor-pointer rounded-full border px-5 text-[15px] font-medium ${
+                  selected
+                    ? "border-blue-600 bg-blue-600 text-white"
+                    : "border-slate-300 bg-white text-slate-700"
+                }`}
+              >
+                {c.name}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* form이라서 Enter와 "검색" 버튼이 같은 동작을 한다. */}
+        <form
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setQuery(input.trim());
+            setPage(1);
+          }}
+          className="ml-auto flex w-full gap-2 sm:w-80"
+        >
+          <input
+            type="search"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            aria-label="뉴스 검색어"
+            placeholder="검색어를 입력하세요"
+            className="h-11 min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-5 text-[15px] focus:border-blue-600"
+          />
+          <button
+            type="submit"
+            className="h-11 shrink-0 cursor-pointer rounded-full border border-blue-600 bg-blue-600 px-5 text-[15px] font-medium text-white"
+          >
+            검색
+          </button>
+        </form>
       </div>
 
       {visible.length === 0 ? (
         <p className="py-16 text-center text-slate-500">
-          {categoryId === null
-            ? "아직 수집한 뉴스가 없습니다."
-            : "이 카테고리에는 아직 뉴스가 없습니다."}
+          {query
+            ? "검색 결과가 없습니다."
+            : categoryId === null
+              ? "아직 수집한 뉴스가 없습니다."
+              : "이 카테고리에는 아직 뉴스가 없습니다."}
         </p>
       ) : (
         <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
