@@ -29,8 +29,10 @@ export const articles = pgTable(
     source: text("source").notNull(),
     url: text("url").notNull().unique(),
     originalTitle: text("original_title").notNull(),
-    titleKo: text("title_ko").notNull(),
-    summaryKo: text("summary_ko").notNull(),
+    originalSummary: text("original_summary"),
+    // 번역 전에는 비어 있다. titleKo가 NULL이면 미처리 기사다.
+    titleKo: text("title_ko"),
+    summaryKo: text("summary_ko"),
     // 삭제 동작을 지정하지 않는다: 기사를 "기타"로 옮기기 전에는 카테고리를 삭제할 수 없다.
     categoryId: integer("category_id")
       .notNull()

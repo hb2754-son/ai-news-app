@@ -1,4 +1,5 @@
 import { AuthGate } from "@/components/auth-gate";
+import { CollectButton } from "@/components/collect-button";
 import { NewsBoard } from "@/components/news-board";
 import { getDashboardData } from "@/lib/dashboard";
 
@@ -20,9 +21,14 @@ async function Dashboard() {
           <h1 className="text-2xl font-bold">대시보드</h1>
           <p className="text-slate-600">수집한 AI 뉴스를 카테고리별로 확인하세요.</p>
         </div>
-        {lastCollectedLabel && (
-          <p className="text-[13px] text-slate-500">마지막 수집: {lastCollectedLabel}</p>
-        )}
+        <div className="flex flex-wrap items-start justify-end gap-3">
+          {lastCollectedLabel && (
+            <p className="text-[13px] leading-[44px] text-slate-500">
+              마지막 수집: {lastCollectedLabel}
+            </p>
+          )}
+          <CollectButton />
+        </div>
       </div>
       <NewsBoard categories={categories} articles={articles} />
     </main>

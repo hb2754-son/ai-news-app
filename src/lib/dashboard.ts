@@ -27,8 +27,9 @@ export async function getDashboardData() {
         id: articles.id,
         source: articles.source,
         url: articles.url,
-        title: articles.titleKo,
-        summary: articles.summaryKo,
+        // 번역 전 기사는 영문 원문을 보여 준다.
+        title: sql<string>`coalesce(${articles.titleKo}, ${articles.originalTitle})`,
+        summary: sql<string>`coalesce(${articles.summaryKo}, ${articles.originalSummary}, '')`,
         categoryId: articles.categoryId,
         categoryName: categories.name,
         publishedAt: articles.publishedAt,
