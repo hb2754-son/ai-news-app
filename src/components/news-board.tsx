@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SaveButton } from "@/components/save-button";
 import type { DashboardData } from "@/lib/dashboard";
 
 const PAGE_SIZE = 9;
@@ -56,12 +57,8 @@ export function NewsBoard({ categories, articles }: Props) {
         <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {visible.map((a) => (
             <li key={a.id}>
-              <a
-                href={a.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-full flex-col items-start gap-3 rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-blue-600 hover:shadow-lg"
-              >
+              {/* 버튼은 링크 안에 둘 수 없다. 원문 링크를 카드 전체로 늘려 클릭 영역을 만든다. */}
+              <article className="relative flex h-full flex-col items-start gap-3 rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-blue-600 hover:shadow-lg">
                 <span className="rounded-full bg-blue-50 px-3 py-1 text-[13px] font-bold text-blue-700">
                   {a.categoryName}
                 </span>
@@ -70,8 +67,19 @@ export function NewsBoard({ categories, articles }: Props) {
                 <p className="mt-auto w-full border-t border-slate-100 pt-3 text-[13px] text-slate-500">
                   {a.source} · {a.publishedLabel}
                 </p>
-                <span className="text-[13px] font-bold text-blue-600">원문 보기 →</span>
-              </a>
+                <div className="flex w-full items-start justify-between gap-3">
+                  <a
+                    href={a.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`원문 보기: ${a.title}`}
+                    className="text-[13px] leading-[44px] font-bold text-blue-600 after:absolute after:inset-0 after:rounded-2xl"
+                  >
+                    원문 보기 →
+                  </a>
+                  <SaveButton articleId={a.id} saved={a.saved} />
+                </div>
+              </article>
             </li>
           ))}
         </ul>

@@ -8,6 +8,7 @@ import {
   timestamp,
   index,
   uniqueIndex,
+  jsonb,
 } from "drizzle-orm/pg-core";
 
 export const categories = pgTable(
@@ -40,6 +41,8 @@ export const articles = pgTable(
     publishedAt: timestamp("published_at", { withTimezone: true }),
     collectedAt: timestamp("collected_at", { withTimezone: true }).notNull().defaultNow(),
     notionPageId: text("notion_page_id"),
+    // 저장 중인 기사를 선점해 중복 저장을 막는다.
+    notionSavingAt: timestamp("notion_saving_at", { withTimezone: true }),
   },
   (t) => [
     index("articles_category_id_idx").on(t.categoryId),
@@ -47,10 +50,15 @@ export const articles = pgTable(
   ],
 );
 
+// 쓰지 않는다(저장은 NOTION_API_TOKEN 사용). 지우면 db:push가 테이블을 삭제하므로 남겨 둔다.
 export const notionAuth = pgTable("notion_auth", {
   id: serial("id").primaryKey(),
-  accessToken: text("access_token").notNull(),
+  accessToken: text("access_token"),
   refreshToken: text("refresh_token"),
   expiresAt: timestamp("expires_at", { withTimezone: true }),
-  databaseId: text("database_id"),
+  clientInfo: jsonb("client_info"),
+  pending: jsonb("pending"),
+  dataSourceId: text("data_source_id"),
+  lockedAt: timestamp("locked_at", { withTimezone: true }),
+  databaseLockedAt: timestamp("database_locked_at", { withTimezone: true }),
 });

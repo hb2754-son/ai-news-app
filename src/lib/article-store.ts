@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { articles, categories } from "@/db/schema";
 import type { ArticleStore } from "@/lib/collect";
 import type { EnrichStore } from "@/lib/enrich";
+import type { SaveStore } from "@/lib/save-article";
 
 const DEFAULT_CATEGORIES = ["모델/연구", "제품/서비스", "기업/투자", "규제/정책"];
 
@@ -78,5 +79,56 @@ export const articleStore: ArticleStore & EnrichStore = {
       .update(articles)
       .set(value)
       .where(and(eq(articles.id, id), isNull(articles.titleKo)));
+  },
+};
+
+export const saveStore: SaveStore = {
+  async claim(id) {
+    // 조건부 UPDATE 한 번으로 선점해 동시 저장을 막는다.
+    const claimed = await db
+      .update(articles)
+      .set({ notionSavingAt: sql`now()` })
+      .where(
+        and(
+          eq(articles.id, id),
+          isNull(articles.notionPageId),
+          sql`(${articles.notionSavingAt} is null or ${articles.notionSavingAt} < now() - interval '60 seconds')`,
+        ),
+      )
+      .returning({ id: articles.id });
+    if (claimed.length === 0) return null;
+
+    const [article] = await db
+      .select({
+        // 화면에 보이는 값(dashboard.ts)과 같게 저장한다.
+        title: sql<string>`coalesce(${articles.titleKo}, ${articles.originalTitle})`,
+        summary: sql<string>`coalesce(${articles.summaryKo}, ${articles.originalSummary}, '')`,
+        category: categories.name,
+        url: articles.url,
+        publishedAt: articles.publishedAt,
+      })
+      .from(articles)
+      .innerJoin(categories, eq(articles.categoryId, categories.id))
+      .where(eq(articles.id, id));
+    return article ?? null;
+  },
+
+  async findPageId(id) {
+    const [found] = await db
+      .select({ pageId: articles.notionPageId })
+      .from(articles)
+      .where(eq(articles.id, id));
+    return found?.pageId ?? null;
+  },
+
+  async markSaved(id, pageId) {
+    await db
+      .update(articles)
+      .set({ notionPageId: pageId, notionSavingAt: null })
+      .where(eq(articles.id, id));
+  },
+
+  async release(id) {
+    await db.update(articles).set({ notionSavingAt: null }).where(eq(articles.id, id));
   },
 };

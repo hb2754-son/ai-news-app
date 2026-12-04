@@ -34,6 +34,7 @@ export async function getDashboardData() {
         categoryName: categories.name,
         publishedAt: articles.publishedAt,
         collectedAt: articles.collectedAt,
+        saved: sql<boolean>`${articles.notionPageId} is not null`,
       })
       .from(articles)
       .innerJoin(categories, eq(articles.categoryId, categories.id))
