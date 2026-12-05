@@ -42,6 +42,10 @@
 - 현재 페이지: 파란 배경 + 흰 글씨
 - 다른 페이지: 흰 배경 + 회색 테두리
 
+### 푸터
+- 위치: 모든 화면의 맨 아래 (내용이 짧아도 화면 하단에 붙음)
+- 문구: "Copyright 2026 AI 뉴스 수집기. Powered by Claude" (가운데 정렬)
+
 ## 3. 동작
 - 카테고리 선택: 해당 카테고리의 뉴스만 표시
 - "+ 카테고리 추가": 입력칸과 추가/취소 버튼 표시
@@ -93,6 +97,7 @@
 | 화면 배경 | `bg-slate-50 text-slate-900` |
 | 본문 폭 | `max-w-[1120px] mx-auto px-6` |
 | 헤더 | `bg-white border-b border-slate-200 py-4` |
+| 푸터 | `bg-white border-t border-slate-200 py-6 text-[13px] text-slate-500 text-center` |
 | 강조색 | `blue-600` |
 | 카테고리 버튼 | `h-11 px-5 rounded-full` |
 | 카드 목록 | `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6` |
