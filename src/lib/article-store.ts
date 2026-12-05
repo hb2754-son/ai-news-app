@@ -82,6 +82,16 @@ export const articleStore: ArticleStore & EnrichStore = {
   },
 };
 
+/** 행을 완전히 지운다. 발행 24시간 안의 기사는 다음 수집 때 다시 들어올 수 있다. */
+export async function deleteArticle(id: number): Promise<void> {
+  try {
+    await db.delete(articles).where(eq(articles.id, id));
+  } catch (error) {
+    console.error(`기사 삭제 실패: 기사 ${id}`, error);
+    throw error; // 다시 던져야 카드가 남고 오류 문구가 표시된다.
+  }
+}
+
 export const saveStore: SaveStore = {
   async claim(id) {
     // 조건부 UPDATE 한 번으로 선점해 동시 저장을 막는다.

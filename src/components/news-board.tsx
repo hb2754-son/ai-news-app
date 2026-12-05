@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { DeleteButton } from "@/components/delete-button";
 import { SaveButton } from "@/components/save-button";
 import type { DashboardData } from "@/lib/dashboard";
 import { filterByKeyword } from "@/lib/search";
@@ -96,6 +97,7 @@ export function NewsBoard({ categories, articles }: Props) {
                 <span className="rounded-full bg-blue-50 px-3 py-1 text-[13px] font-bold text-blue-700">
                   {a.categoryName}
                 </span>
+                <DeleteButton articleId={a.id} title={a.title} />
                 <h2 className="text-[19px] leading-normal font-bold">{a.title}</h2>
                 <p className="text-[15px] leading-relaxed text-slate-600">{a.summary}</p>
                 <p className="mt-auto w-full border-t border-slate-100 pt-3 text-[13px] text-slate-500">

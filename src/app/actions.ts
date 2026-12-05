@@ -2,7 +2,7 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { refresh } from "next/cache";
-import { articleStore, saveStore } from "@/lib/article-store";
+import { articleStore, deleteArticle, saveStore } from "@/lib/article-store";
 import { requireAllowedUser } from "@/lib/auth";
 import { enrichArticle } from "@/lib/claude";
 import { collectNews, type CollectResult } from "@/lib/collect";
@@ -32,6 +32,13 @@ export async function collectNewsAction(): Promise<CollectActionResult> {
   const result = { ...collected, ...(await enrich()) };
   refresh();
   return result;
+}
+
+export async function deleteArticleAction(articleId: number): Promise<void> {
+  await requireAllowedUser();
+  if (!Number.isInteger(articleId) || articleId <= 0) throw new Error("잘못된 기사 번호입니다.");
+  await deleteArticle(articleId);
+  refresh();
 }
 
 export async function saveArticleAction(articleId: number): Promise<SaveResult> {
